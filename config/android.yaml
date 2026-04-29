@@ -1,0 +1,24 @@
+# Android Appium 2.x configuration
+# Update app_package, device_name, and app_path for your environment
+
+appium_server_url: "http://127.0.0.1:4723"
+
+capabilities:
+  platformName: "Android"
+  automationName: "UiAutomator2"
+  deviceName: "Android Emulator"    # Match your AVD name exactly
+  platformVersion: "13.0"           # Match your emulator Android version
+  appPackage: "com.saucelabs.mydemoapp.rn"
+  appActivity: "com.saucelabs.mydemoapp.rn.MainActivity"
+  app: "/path/to/MyDemoApp.apk"     # Absolute path to .apk
+  noReset: false
+  fullReset: false
+  autoGrantPermissions: true
+  newCommandTimeout: 120
+  uiautomator2ServerLaunchTimeout: 60000
+
+# Timeouts (seconds)
+timeouts:
+  implicit_wait: 10
+  explicit_wait: 20
+  page_load: 30
