@@ -41,7 +41,7 @@ class TriageAgent:
                 "ANTHROPIC_API_KEY environment variable is not set."
             )
         self.client = anthropic.Anthropic(api_key=api_key)
-        self.model = "claude-opus-4-5"
+        self.model = "claude-opus-4-6"
 
     def analyze(self, failure_context: dict) -> dict:
         """
