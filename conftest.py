@@ -131,13 +131,13 @@ def _print_triage(result: dict):
 
 def _print_summary(results: list):
     from collections import Counter
-    cats = Counter(r.get("category") for r in results)
-    platforms = Counter(r.get("platform") for r in results)
+    cats = Counter(r.get("category") or "unknown" for r in results)
+    platforms = Counter(r.get("platform") or "unknown" for r in results)
     print("\n[AI Triage Summary]")
     print(f"  Total failures triaged : {len(results)}")
     print("  By category:")
     for cat, count in cats.most_common():
-        print(f"    {cat:<25} {count}")
+        print(f"    {str(cat):<25} {count}")
     print("  By platform:")
     for plat, count in platforms.most_common():
-        print(f"    {plat:<25} {count}")
+        print(f"    {str(plat):<25} {count}")

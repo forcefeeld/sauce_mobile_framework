@@ -6,10 +6,10 @@ appium_server_url: "http://127.0.0.1:4723"
 capabilities:
   platformName: "iOS"
   automationName: "XCUITest"
-  deviceName: "iPhone 15"           # Match your simulator name exactly
-  platformVersion: "17.0"           # Match your Xcode simulator version
+  deviceName: "iPhone 17 Pro"           # Match your simulator name exactly
+  platformVersion: "26.5"           # Match your Xcode simulator version
   bundleId: "com.saucelabs.mydemoapp.ios"
-  app: "/path/to/MyDemoApp.app"     # Absolute path to .app or .ipa
+  app: "/Users/shahryar/Library/Developer/Xcode/DerivedData/My_Demo_App-gaqqfpmzjavhrydpjhpekhklxdgv/Build/Products/Debug-iphonesimulator/My Demo App.app"     # Absolute path to .app or .api
   noReset: false
   fullReset: false
   autoAcceptAlerts: true

@@ -5,7 +5,7 @@ TriageAgent — Sends test failure context to Claude and parses structured triag
 import os
 import json
 import anthropic
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 TRIAGE_SYSTEM_PROMPT = """You are an expert QA engineer specializing in test failure analysis.
@@ -41,7 +41,10 @@ class TriageAgent:
                 "ANTHROPIC_API_KEY environment variable is not set."
             )
         self.client = anthropic.Anthropic(api_key=api_key)
-        self.model = "claude-opus-4-6"
+        # Haiku is ~60x cheaper than Opus and more than capable of classifying
+        # a traceback into one of six categories. Override via env var if you
+        # want to A/B against Sonnet or Opus on hard failures.
+        self.model = os.environ.get("TRIAGE_MODEL", "claude-haiku-4-5")
 
     def analyze(self, failure_context: dict) -> dict:
         """
@@ -91,7 +94,8 @@ class TriageAgent:
             "test_name": failure_context.get("test_name"),
             "test_file": failure_context.get("test_file"),
             "scenario": failure_context.get("scenario"),
-            "timestamp": datetime.utcnow().isoformat(),
+            "platform": failure_context.get("platform"),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
         }
 
     def _build_prompt(self, ctx: dict) -> str:
